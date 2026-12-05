@@ -1,0 +1,120 @@
+دليل تشغيل ورفع NOVA TASKS على GitHub — خطوة بخطوة
+====================================================
+
+اسم المستودع الجديد:
+nova-flow-workspace
+
+وصف المستودع (انسخيه في خانة Description):
+A polished bilingual React workspace for project planning, task tracking, Kanban workflows, deadlines, analytics, and focus sessions.
+
+الجزء الأول: تثبيت Node.js مرة واحدة فقط
+-----------------------------------------
+1. افتحي الرابط الرسمي: https://nodejs.org/en/download/
+2. اختاري إصدار Node.js 22 LTS أو إصدارًا أحدث متوافقًا. المشروع يحتاج Node 22.12 أو أحدث.
+3. إذا كان جهازك Windows اختاري Windows Installer (.msi).
+4. افتحي ملف التثبيت، وافقي على الشروط، واتركي الاختيارات الافتراضية كما هي، ثم Next حتى Install.
+5. بعد انتهاء التثبيت أغلقي VS Code وأي نافذة Terminal مفتوحة ثم افتحيها من جديد.
+6. افتحي Command Prompt أو Terminal واكتبي:
+   node -v
+   npm -v
+7. يجب أن يظهر رقم إصدار لكل أمر. لو ظهر أن الأمر غير معروف، أعيدي تشغيل الجهاز أو ثبتي Node.js مرة أخرى مع الإبقاء على إعداد PATH الافتراضي.
+
+الجزء الثاني: فك الضغط وفتح المشروع
+------------------------------------
+1. نزّلي ملف NOVA-FLOW-WORKSPACE-1.2.0.zip.
+2. اضغطي عليه بزر الفأرة الأيمن واختاري Extract All / استخراج الكل.
+3. افتحي مجلد nova-flow-workspace الناتج. يجب أن تجدي داخله package.json وsrc وpublic وREADME.md.
+4. افتحي VS Code.
+5. اختاري File > Open Folder ثم اختاري مجلد nova-flow-workspace نفسه، وليس المجلد الأب.
+
+الجزء الثالث: تنزيل المكتبات وتشغيل التطبيق محليًا
+---------------------------------------------------
+الطريقة الأسهل على Windows:
+- انقري مرتين على RUN-NOVA.bat داخل مجلد المشروع.
+- في أول تشغيل سيتحقق من وجود Node وnpm، ثم ينفذ npm install لتنزيل المكتبات، وبعدها يشغل الموقع.
+- اتركي النافذة مفتوحة أثناء استخدام التطبيق. لإيقافه اضغطي Ctrl+C داخل النافذة.
+
+الطريقة اليدوية من VS Code:
+1. من القائمة اختاري Terminal > New Terminal.
+2. تأكدي أن التيرمنال يعمل داخل مجلد nova-flow-workspace. يمكنك كتابة:
+   dir
+   يجب أن يظهر package.json ضمن الملفات.
+3. اكتبي الأمر التالي واضغطي Enter:
+   npm install
+4. انتظري حتى يرجع المؤشر إلى سطر الأوامر من غير رسالة خطأ. هذا الأمر ينزّل المكتبات المطلوبة ويُنشئ مجلد node_modules على جهازك.
+5. شغّلي التطبيق بالأمر:
+   npm run dev
+6. سيظهر عنوان محلي غالبًا مثل:
+   http://localhost:5173/
+7. افتحي العنوان في المتصفح. اتركي التيرمنال مفتوحًا طوال مدة التشغيل.
+
+مهم: لا ترفعي مجلد node_modules إلى GitHub. هذا المجلد يتكون تلقائيًا من npm، وملف .gitignore يستبعده. لا تحذفي package.json؛ هذا الملف هو قائمة المكتبات وأوامر التشغيل.
+
+الجزء الرابع: إنشاء مستودع GitHub ورفع الملفات باستخدام GitHub Desktop
+------------------------------------------------------------------------
+هذه الطريقة أسهل من رفع كل ملف يدويًا من المتصفح.
+
+1. افتحي https://github.com وسجلي الدخول إلى حسابك.
+2. نزّلي GitHub Desktop من https://desktop.github.com وثبتيه.
+3. افتحي GitHub Desktop وسجلي الدخول بحساب GitHub نفسه.
+4. في GitHub Desktop اختاري File > Add Local Repository.
+5. اختاري مجلد nova-flow-workspace الذي فككتِ ضغطه.
+6. إذا ظهرت رسالة بأن المجلد ليس Git repository، اختاري إنشاء repository داخل هذا المجلد (Create a repository).
+7. اجعلي الاسم nova-flow-workspace والفرع الأساسي main.
+8. لا تنشئي README أو License أو .gitignore إضافيًا؛ هذه الملفات موجودة أصلًا داخل المشروع.
+9. اضغطي Create Repository إذا ظهر هذا الزر.
+10. في خانة Summary اكتبي:
+    Initial NOVA TASKS release
+11. اضغطي Commit to main.
+12. اضغطي Publish repository.
+13. اجعلي الاسم nova-flow-workspace.
+14. اختاري Public حتى يكون رابط معرض الأعمال متاحًا للزوار دون تسجيل دخول. لا ترفعي أي بيانات خاصة أو كلمات مرور.
+15. اضغطي Publish Repository.
+
+بعد ذلك سيظهر المستودع على GitHub. افتحيه من زر View on GitHub.
+تأكدي من وجود المجلد:
+.github/workflows/deploy.yml
+وجوده ضروري للنشر التلقائي.
+
+الجزء الخامس: تفعيل الموقع على GitHub Pages
+--------------------------------------------
+1. افتحي المستودع nova-flow-workspace على GitHub.
+2. اختاري Settings.
+3. من القائمة الجانبية اختاري Pages.
+4. في Build and deployment، اجعلي Source = GitHub Actions.
+5. افتحي تبويب Actions في المستودع.
+6. اختاري Workflow باسم Build and deploy NOVA TASKS.
+7. انتظري حتى يظهر نجاح أخضر لكل من build وdeploy.
+8. ارجعي إلى Settings > Pages. ستجدين رابط الموقع المنشور.
+9. شكل الرابط غالبًا يكون:
+   https://YOUR-USERNAME.github.io/nova-flow-workspace/
+   استبدلي YOUR-USERNAME باسم حساب GitHub الحقيقي.
+10. افتحي الرابط في نافذة متصفح خاصة للتأكد أن الموقع متاح للزوار.
+
+بعد كل تعديل مستقبلي:
+- افتحي المشروع في VS Code وعدّلي الملفات.
+- افتحي GitHub Desktop.
+- اكتبي وصفًا مختصرًا للتعديل في Summary.
+- اضغطي Commit to main ثم Push origin.
+- سيبدأ GitHub Actions في بناء النسخة الجديدة ونشرها تلقائيًا.
+
+الجزء السادس: إنشاء نسخة الإنتاج محليًا (اختياري)
+--------------------------------------------------
+من التيرمنال اكتبي:
+   npm run build
+
+أو انقري مرتين على BUILD-NOVA.bat.
+ستُنشأ مجلد dist يحتوي على ملفات الموقع النهائية. لا ترفعي dist عند استخدام GitHub Actions الموجود في المشروع؛ سير العمل ينشئه على GitHub تلقائيًا.
+
+حلول سريعة للمشكلات الشائعة
+-----------------------------
+- 'node is not recognized' أو 'npm is not recognized': Node.js غير مثبت بشكل صحيح أو تحتاجين لإغلاق وفتح التيرمنال/إعادة تشغيل الجهاز.
+- 'npm.ps1 cannot be loaded': من قائمة Terminal في VS Code اختاري Command Prompt بدل PowerShell، ثم أعيدي الأوامر.
+- فشل npm install مع EAI_AGAIN أو network error: افحصي اتصال الإنترنت، ثم أعيدي npm install.
+- 'vite is not recognized': غالبًا npm install لم يكتمل. أعيدي npm install أولًا.
+- الموقع المحلي لا يفتح: تأكدي أن npm run dev ما زال يعمل وأنك فتحتِ العنوان الذي طبعه التيرمنال.
+- النشر لم يبدأ: تأكدي أن .github/workflows/deploy.yml موجود داخل المستودع وأن الفرع اسمه main.
+- فشل النشر: افتحي Actions، ثم افتحي أحدث تشغيل فاشل واقرئي أول رسالة حمراء في سجل build أو deploy.
+
+حدود التطبيق:
+التطبيق يعمل من الواجهة الأمامية فقط. تُحفظ المشاريع والمهام في المتصفح الحالي باستخدام localStorage؛ لا توجد قاعدة بيانات على الإنترنت أو حسابات دخول أو مزامنة تلقائية بين الأجهزة. استخدمي Settings > Export backup (JSON) لحفظ نسخة من بياناتك.

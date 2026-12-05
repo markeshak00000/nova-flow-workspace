@@ -1,0 +1,29 @@
+NOVA TASKS — START HERE
+======================
+
+1) Install Node.js 22 LTS: https://nodejs.org/en/download/
+2) Extract this ZIP. Open the folder "nova-flow-workspace" in VS Code.
+3) In VS Code: Terminal > New Terminal.
+4) Check installation: node -v  and  npm -v
+5) Install libraries: npm install
+6) Start the website: npm run dev
+7) Open the localhost URL printed in the terminal (usually http://localhost:5173).
+8) Build a production version: npm run build
+
+Windows shortcuts:
+- Double-click RUN-NOVA.bat to install dependencies if needed and start the app.
+- Double-click BUILD-NOVA.bat to create the production build.
+
+GITHUB REPOSITORY
+Name: nova-flow-workspace
+Description: A polished bilingual React workspace for project planning, task tracking, Kanban workflows, deadlines, analytics, and focus sessions.
+
+For full Arabic click-by-click instructions, open GITHUB-GUIDE-AR.txt.
+
+GITHUB PAGES
+After publishing the main branch, open Settings > Pages > Source > GitHub Actions.
+Then open Actions and confirm "Build and deploy NOVA TASKS" finishes successfully.
+
+IMPORTANT
+Do NOT upload node_modules. npm install recreates it on your computer and GitHub Actions installs it on GitHub.
+Keep package.json. It tells npm which packages to install.
